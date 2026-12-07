@@ -544,6 +544,7 @@ public final class CollectionAOImpl extends FileCatalogObjectAOImpl implements C
 
 		final ModAvuMetadataInp modifyAvuMetadataInp = ModAvuMetadataInp.instanceForDeleteCollectionMetadata(myPath,
 				avuData);
+		modifyAvuMetadataInp.setUseWildcardRemove(!getIRODSServerProperties().isAtLeastIrods500());
 
 		log.debug("sending avu request");
 
@@ -2305,6 +2306,7 @@ public final class CollectionAOImpl extends FileCatalogObjectAOImpl implements C
 
 		final ModAvuMetadataInp modifyAvuMetadataInp = ModAvuMetadataInp.instance(myPath,
 				MetadataTargetType.COLLECTION, avuData, null, ActionType.REMOVE, adminFlag);
+		modifyAvuMetadataInp.setUseWildcardRemove(!getIRODSServerProperties().isAtLeastIrods500());
 
 		log.debug("sending avu request");
 

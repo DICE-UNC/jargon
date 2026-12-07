@@ -2151,6 +2151,7 @@ public final class DataObjectAOImpl extends FileCatalogObjectAOImpl implements D
 
 		final ModAvuMetadataInp modifyAvuMetadataInp = ModAvuMetadataInp.instanceForDeleteDataObjectMetadata(absPath,
 				avuData);
+		modifyAvuMetadataInp.setUseWildcardRemove(!getIRODSServerProperties().isAtLeastIrods500());
 
 		log.debug("sending avu request");
 
@@ -4564,6 +4565,7 @@ public final class DataObjectAOImpl extends FileCatalogObjectAOImpl implements D
 
 		final ModAvuMetadataInp modifyAvuMetadataInp = ModAvuMetadataInp.instance(absPath,
 				MetadataTargetType.DATA_OBJECT, avuData, null, ActionType.REMOVE, adminFlag);
+		modifyAvuMetadataInp.setUseWildcardRemove(!getIRODSServerProperties().isAtLeastIrods500());
 
 		log.debug("sending avu request");
 
