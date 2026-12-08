@@ -45,6 +45,7 @@ public class ModAvuMetadataInp extends AbstractIRODSPackingInstruction {
 	private final AvuData newAvuData;
 	private final ActionType actionType;
 	private boolean adminFlag;
+	private boolean useWildcardRemove = false;
 	
 	/**
 	 * Create an instance of the packing instruction.
@@ -401,7 +402,9 @@ public class ModAvuMetadataInp extends AbstractIRODSPackingInstruction {
 		if (actionType == ActionType.ADD) {
 			argList.add("add");
 		} else if (actionType == ActionType.REMOVE) {
-			argList.add("rmw");
+			// iRODS 5.0.0 removed the wildcard operations (including rmw) from the
+			// ModAVUMetadata API. Older servers can still be sent rmw if requested.
+			argList.add(useWildcardRemove ? "rmw" : "rm");
 		} else if (actionType == ActionType.MOD) {
 			argList.add("mod");
 		} else if (actionType == ActionType.SET) {
@@ -497,6 +500,28 @@ public class ModAvuMetadataInp extends AbstractIRODSPackingInstruction {
 	
 	public boolean isAdminFlagEnabled() {
 		return adminFlag;
+	}
+
+	/**
+	 * Indicates whether a remove operation is sent as the wildcard form
+	 * ({@code rmw}) instead of the exact-match form ({@code rm}).
+	 *
+	 * @return {@code boolean}
+	 */
+	public boolean isUseWildcardRemove() {
+		return useWildcardRemove;
+	}
+
+	/**
+	 * Send a remove operation as the wildcard form ({@code rmw}) instead of the
+	 * exact-match form ({@code rm}). Only applies when the action type is
+	 * {@link ActionType#REMOVE}. iRODS 5.0.0 and later reject {@code rmw}, so this
+	 * should only be enabled for older servers. Defaults to {@code false}.
+	 *
+	 * @param useWildcardRemove {@code boolean}
+	 */
+	public void setUseWildcardRemove(final boolean useWildcardRemove) {
+		this.useWildcardRemove = useWildcardRemove;
 	}
 
 }

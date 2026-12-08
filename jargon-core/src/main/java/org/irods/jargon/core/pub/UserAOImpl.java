@@ -894,6 +894,7 @@ public final class UserAOImpl extends IRODSGenericAO implements UserAO {
 
 		final ModAvuMetadataInp modifyAvuMetadataInp = ModAvuMetadataInp.instanceForDeleteUserMetadata(userName,
 				avuData);
+		modifyAvuMetadataInp.setUseWildcardRemove(!getIRODSServerProperties().isAtLeastIrods500());
 
 		log.debug("sending avu request");
 		try {

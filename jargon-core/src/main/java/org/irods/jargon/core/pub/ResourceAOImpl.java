@@ -1086,6 +1086,7 @@ public final class ResourceAOImpl extends IRODSGenericAO implements ResourceAO {
 
 		final ModAvuMetadataInp modifyAvuMetadataInp = ModAvuMetadataInp.instanceForDeleteResourceMetadata(resourceName,
 				avuData);
+		modifyAvuMetadataInp.setUseWildcardRemove(!getIRODSServerProperties().isAtLeastIrods500());
 
 		log.debug("sending avu request");
 

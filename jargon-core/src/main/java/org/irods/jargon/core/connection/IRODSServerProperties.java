@@ -300,6 +300,15 @@ public class IRODSServerProperties {
 	 */
 	public boolean isAtLeastIrods434() {
 		return isTheIrodsServerAtLeastAtTheGivenReleaseVersion("rods4.3.4");
+	}
+
+	/**
+	 * Is the server at least iRODS 5.0.0
+	 *
+	 * @return {@code boolean}
+	 */
+	public boolean isAtLeastIrods500() {
+		return isTheIrodsServerAtLeastAtTheGivenReleaseVersion("rods5.0.0");
 	}	
 
 	public IrodsVersion getIrodsVersion() {
